@@ -149,7 +149,6 @@ select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1p
 .toast.on{opacity:1}
 .toast{max-width:calc(100% - 32px);text-align:center;font-weight:500}
 .nuevo{display:inline-block;background:var(--acc);color:var(--on);font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;vertical-align:2px}
-.cred{background:#151c2b;border-radius:12px;padding:10px 12px;color:var(--mute);font-size:14px;margin-top:14px}
 .adm-link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:13px;min-height:44px}
 @media(min-width:900px){
 .app{max-width:1060px;padding-inline:32px}
@@ -410,12 +409,9 @@ function renderAdmin(){
   $('paso').textContent='Panel';$('toAdmin').hidden=true;$('prog').style.width='100%';
   let h='',ft='';
   if(!S.auth){
-    h=`<div class="adm"><h1>Acceso barbería</h1><p class="hola">Entra para cambiar barberos, fotos, servicios, precios y horarios.</p>
-    <label for="au">Usuario</label><input id="au" autocomplete="username" autocapitalize="none">
-    <label for="ap">Contraseña</label><input id="ap" type="password" autocomplete="current-password">
-    <p class="err" id="err"></p>
-    <div class="cred">Para la demo: usuario <b>adrian</b> y contraseña <b>1234</b></div></div>`;
-    ft=`<button class="cta" id="login"><span>Entrar</span><span>→</span></button><button class="link" id="verweb" style="display:block;margin:4px auto 0">Volver a la web de reservas</button>`;
+    h=`<div class="adm"><h1>Panel de la barbería</h1><p class="hola">Cambia barberos, fotos, servicios, precios y horarios.</p>
+    <p class="hola">Es una demo: los cambios se guardan solo en este navegador.</p></div>`;
+    ft=`<button class="cta" id="login"><span>Entrar en la demo</span><span>→</span></button><button class="link" id="verweb" style="display:block;margin:4px auto 0">Volver a la web de reservas</button>`;
   }else{
     const tab=S.tab||'citas';
     const tabs=[['citas','Citas'],['barberos','Barberos'],['servicios','Servicios'],['horario','Horario'],['negocio','Negocio']];
@@ -446,7 +442,7 @@ function renderAdmin(){
       <div class="card"><h3>Datos de ejemplo</h3><p class="hola">Vuelve a dejar barberos, servicios y horario como venían en la demo.</p><div class="acts"><button class="btn2 del" id="reset">Restaurar datos de ejemplo</button></div></div>`;
     }
     h+='</div>';
-    ft=`<button class="cta" id="verweb"><span>Ver la web de reservas</span><span>→</span></button><button class="link" id="logout" style="display:block;margin:4px auto 0;color:var(--mute)">Cerrar sesión</button>`;
+    ft=`<button class="cta" id="verweb"><span>Ver la web de reservas</span><span>→</span></button><button class="link" id="logout" style="display:block;margin:4px auto 0;color:var(--mute)">Salir del panel</button>`;
   }
   const an=S.paso!==window.__p||S.tab!==window.__t;window.__p=S.paso;window.__t=S.tab;m.innerHTML=`<div class="vista${an?' anim':''}">${h}</div>`;f.innerHTML=ft;f.classList.toggle('anim',an);
   bindAdmin();
@@ -456,8 +452,7 @@ function rerender(){const ds=$('dias'),x=ds?ds.scrollLeft:0,y=scrollY;renderAdmi
 function bindAdmin(){
   const q=(sel,fn)=>document.querySelectorAll(sel).forEach(fn);
   const vw=$('verweb');if(vw)vw.onclick=()=>{S.paso=1;S.s=null;S.dia=null;S.hora=null;render();scrollTo(0,0)};
-  const lg=$('login');if(lg)lg.onclick=()=>{if($('au').value.trim().toLowerCase()==='adrian'&&$('ap').value==='1234'){S.auth=true;renderAdmin()}else $('err').textContent='Usuario o contraseña incorrectos.'};
-  const ap=$('ap');if(ap)ap.onkeydown=e=>{if(e.key==='Enter')lg.click()};
+  const lg=$('login');if(lg)lg.onclick=()=>{S.auth=true;renderAdmin()};
   const lo=$('logout');if(lo)lo.onclick=()=>{S.auth=false;renderAdmin()};
   q('[data-tab]',b=>b.onclick=()=>{S.tab=b.dataset.tab;renderAdmin();scrollTo(0,0)});
   const av=$('avisos');if(av)av.onchange=()=>{avisos=av.checked;try{localStorage.setItem('ab-avisos',avisos?'1':'0')}catch(e){}if(avisos)sonar()};

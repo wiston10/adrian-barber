@@ -18,4 +18,4 @@ El dominio se cambia en la constante `DOMINIO` de `build.py`.
 
 ## Antes de usarla con clientes
 
-El acceso al panel es de demostración y se comprueba en el navegador, así que no protege nada. Los datos se guardan solo en cada navegador (localStorage). La versión real necesita un servidor con base de datos y acceso seguro.
+El panel de la demo se abre sin contraseña. Los datos se guardan solo en cada navegador (localStorage). La versión real necesita un servidor con base de datos y acceso seguro.

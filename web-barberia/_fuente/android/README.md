@@ -8,4 +8,4 @@ App de demostración: abre la web de reservas (app/src/main/assets/index.html) a
 4. Pulsa Run (triángulo verde).
 
 La app abre la web de la barbería (assets/index.html) y las reservas (assets/reservas/index.html). Para actualizarlas, sustituye esos archivos y vuelve a ejecutar.
-Panel de la barbería (demo): enlace "Acceso barbería" al final, usuario adrian, contraseña 1234.
+Panel de la barbería (demo): enlace "Acceso barbería" al final, sin contraseña.
