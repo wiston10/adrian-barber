@@ -1,5 +1,7 @@
 # Adrián Barber · web y reservas
 
+![Reserva en cuatro pasos: barbero, servicio, día y hora, y confirmación](docs/portada.png)
+
 Demo de la web de la barbería y de su app de reservas. Los barberos, sedes, precios y horarios son de ejemplo.
 
 - `web-reservas/`: app de reservas. `index.html` es la fuente de los datos (barberos, servicios, sedes, horario). Incluye logo y sonido de aviso.
