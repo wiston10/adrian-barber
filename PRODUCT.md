@@ -51,7 +51,7 @@ La demo enseña el recorrido completo, no solo una portada: web pública, reserv
 
 - **Datos de ejemplo:** 4 barberos, 6 servicios de 8 a 18 € y 3 sedes (Centro, Norte y Sur), en `web-reservas/index.html`.
 - **Fotos de ambiente:** `portada`, `tijeras` y `herramientas`, en `web-barberia/img/`, de Nick Demou (Pexels).
-- **Retratos de barberos:** `web-barberia/img/barberos/`. Origen y licencia sin documentar.
+- **Retratos de barberos:** `web-barberia/img/barberos/`. Modelos de fotos de Pexels; enlaces en `README.md`.
 - **Logo:** `web-reservas/logo-recortado.png` y `web-reservas/logo-dorado.jpg`.
 - **No hay** reseñas, testimonios, clientes, cifras de resultados ni precio de venta de la demo. No se deben inventar.
 

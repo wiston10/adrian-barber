@@ -5,6 +5,7 @@
 import re, os, io, json, base64, subprocess, shutil, html
 from PIL import Image
 DOMINIO = 'https://adrianbarber.netlify.app'   # cambiar por el dominio real
+DEMO = True   # datos de ejemplo: los buscadores no indexan la web. Poner False con datos reales
 RAIZ=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
 BASE=RAIZ+'/web-barberia'
 SRC=RAIZ+'/web-reservas/index.html'
@@ -20,7 +21,7 @@ def foto(m):
     im=Image.open(io.BytesIO(data)).convert('RGB'); im.save(f'{BASE}/img/barberos/{bid}.jpg',quality=82,optimize=True,progressive=True)
     return f"{{id:'{bid}',sede:'{m.group(3)}',foto:'img/barberos/{bid}.jpg',"
 barb=re.sub(r"\{id:'([a-z0-9]+)',sede:'([a-z0-9]+)',foto:'data:image/jpeg;base64,([^']+)',",lambda m:foto(type('M',(),{'group':lambda self,i:[None,m.group(1),m.group(3),m.group(2)][i]})()),barb)
-blocks=[barb,blk('s',r'const DEF_SERVICIOS=\[.*?\n\];'),blk('se',r'const DEF_SEDES=\[.*?\n\];'),blk('h',r'const DEF_HORARIO=\{[^\n]*\};'),blk('r',r"const DEF_RESENA='[^']*';"),
+blocks=[barb,blk('s',r'const DEF_SERVICIOS=\[.*?\n\];'),blk('se',r'const DEF_SEDES=\[.*?\n\];'),blk('h',r'const DEF_HORARIO=\{[^\n]*\};'),blk('r',r"const DEF_RESENA='[^']*';"),blk('w',r"const DEF_WHATSAPP='[^']*';"),
         "const HERO='img/logo.webp';","const ICON='img/icono.webp';"]
 # logo e iconos
 logo=Image.open(RAIZ+'/web-reservas/logo-recortado.png').convert('RGBA')
@@ -50,6 +51,7 @@ ld={"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":DOMI
    "image":DOMINIO+"/img/og.jpg","url":f"{DOMINIO}/#barberias","address":{"@type":"PostalAddress","streetAddress":x['dir'],"addressCountry":"ES"},
    "priceRange":f"{min(precios)}–{max(precios)} €","openingHoursSpecification":ohs,
    "potentialAction":{"@type":"ReserveAction","target":f"{DOMINIO}/reservas/#sede-{x['id']}"}} for x in sedes]}
+ROBOTS='<meta name="robots" content="noindex">'
 titulo=f"Adrián Barber · Barbería en {zonas} | Reserva tu cita online"
 desc=f"Barbería Adrián Barber: cortes, degradados y barba a navaja desde {min(precios)} €. {len(sedes)} barberías ({zonas}). Elige barbero y hora y reserva tu cita online."
 head=f'''<title>{html.escape(titulo)}</title>
@@ -62,7 +64,7 @@ head=f'''<title>{html.escape(titulo)}</title>
 <meta property="og:title" content="{html.escape(titulo)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{DOMINIO}/"><meta property="og:image" content="{DOMINIO}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>'''
+'''+(ROBOTS if DEMO else f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>')
 t=open(FUENTE+'/plantilla-web.html').read()
 t=re.sub(r'<title>.*?</title>',lambda m:head,t,count=1,flags=re.S)
 t=t.replace('/*DATOS*/','\n'.join(blocks))
@@ -74,12 +76,14 @@ open(BASE+'/_previo.html','w').write(t)
 # prerender: el contenido queda en el HTML aunque el buscador no ejecute JavaScript
 out=subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--user-data-dir=/tmp/chprof-build','--virtual-time-budget=4000','--dump-dom','file://'+BASE+'/_previo.html'],capture_output=True,text=True,timeout=90).stdout
 assert 'id="sedes"' in out and 'class="sede' in out, 'prerender falló'
-open(BASE+'/index.html','w').write('<!DOCTYPE html>\n'+out)
+open(BASE+'/index.html','w').write(out if out.lstrip().lower().startswith('<!doctype') else '<!DOCTYPE html>\n'+out)
 os.remove(BASE+'/_previo.html')
 # letras: una sola copia en fonts/, compartida por la web y las reservas
 shutil.copytree(RAIZ+'/web-reservas/fonts',BASE+'/fonts',dirs_exist_ok=True)
 assert 'url(fonts/' in s, 'faltan las letras en web-reservas/index.html'
-open(BASE+'/reservas/index.html','w').write(s.replace('url(fonts/','url(../fonts/'))
-open(BASE+'/robots.txt','w').write(f"User-agent: *\nAllow: /\nSitemap: {DOMINIO}/sitemap.xml\n")
+r=s.replace('url(fonts/','url(../fonts/')
+if DEMO: r=r.replace('<title>',ROBOTS+'\n<title>',1)
+open(BASE+'/reservas/index.html','w').write(r)
+open(BASE+'/robots.txt','w').write(f"User-agent: *\nAllow: /\n"+("" if DEMO else f"Sitemap: {DOMINIO}/sitemap.xml\n"))
 open(BASE+'/sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{DOMINIO}/</loc><priority>1.0</priority></url>\n  <url><loc>{DOMINIO}/reservas/</loc><priority>0.8</priority></url>\n</urlset>\n')
 print('ok', os.path.getsize(BASE+'/index.html'))
