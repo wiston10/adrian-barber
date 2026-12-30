@@ -6,6 +6,7 @@ Demo de la web de la barbería y de su app de reservas. Los barberos, sedes, pre
 
 - `web-reservas/`: app de reservas. `index.html` es la fuente de los datos (barberos, servicios, sedes, horario). Incluye logo, sonido de aviso y las letras en `fonts/` (licencia OFL).
 - `web-barberia/`: web lista para publicar, con las reservas en `reservas/`.
+- `web-barberia/img/`: incluye tres fotos de Nick Demou (Pexels, uso comercial libre): `portada`, `tijeras` y `herramientas`.
 - `web-barberia/_fuente/`: plantilla de la web, `build.py` y proyecto Android.
 
 ## Actualizar la web
