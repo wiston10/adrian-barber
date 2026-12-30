@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#07090E"));
+        web.setBackgroundColor(Color.parseColor("#121110"));
         setContentView(web);
 
         // Respeta la barra de estado y la de navegación (Android 15+ dibuja de borde a borde)

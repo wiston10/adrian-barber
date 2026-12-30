@@ -27,13 +27,11 @@ logo=Image.open(RAIZ+'/web-reservas/logo-recortado.png').convert('RGBA')
 h=logo.copy(); h.thumbnail((720,720)); h.save(BASE+'/img/logo.webp',quality=86)
 em=logo.crop((0,0,logo.width,int(logo.height*0.8)))
 i=em.copy(); i.thumbnail((120,120)); i.save(BASE+'/img/icono.webp',quality=88)
-def cuadrado(sz,fondo=(7,9,14,255)):
+def cuadrado(sz,fondo=(18,17,16,255)):
     bg=Image.new('RGBA',(sz,sz),fondo); e=em.copy(); e.thumbnail((int(sz*.88),int(sz*.88)),Image.LANCZOS)
     bg.alpha_composite(e,((sz-e.width)//2,(sz-e.height)//2)); return bg
 cuadrado(64).save(BASE+'/img/favicon.png'); cuadrado(180).convert('RGB').save(BASE+'/img/apple-touch-icon.png'); cuadrado(512).save(BASE+'/img/icon-512.png')
-og=Image.new('RGBA',(1200,630),(7,9,14,255))
-for r,a in [(520,40),(380,60)]:
-    pass
+og=Image.new('RGBA',(1200,630),(18,17,16,255))
 l=logo.copy(); l.thumbnail((560,560)); og.alpha_composite(l,((1200-l.width)//2,(630-l.height)//2)); og.convert('RGB').save(BASE+'/img/og.jpg',quality=85)
 # datos para SEO
 def js_list(code):  # convierte el literal JS sencillo a datos python
@@ -53,11 +51,11 @@ ld={"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":DOMI
    "priceRange":f"{min(precios)}–{max(precios)} €","openingHoursSpecification":ohs,
    "potentialAction":{"@type":"ReserveAction","target":f"{DOMINIO}/reservas/#sede-{x['id']}"}} for x in sedes]}
 titulo=f"Adrián Barber · Barbería en {zonas} | Reserva tu cita online"
-desc=f"Barbería Adrián Barber: cortes, degradados y barba a navaja desde {min(precios)} €. {len(sedes)} barberías ({zonas}). Elige barbero y hora y reserva online en menos de un minuto."
+desc=f"Barbería Adrián Barber: cortes, degradados y barba a navaja desde {min(precios)} €. {len(sedes)} barberías ({zonas}). Elige barbero y hora y reserva tu cita online."
 head=f'''<title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{DOMINIO}/">
-<meta name="theme-color" content="#07090e">
+<meta name="theme-color" content="#121110">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Adrián Barber">
@@ -75,11 +73,13 @@ t=t.replace('<img src="${b.foto}" alt="Foto de ${esc(b.n)}">','<img src="${b.fot
 open(BASE+'/_previo.html','w').write(t)
 # prerender: el contenido queda en el HTML aunque el buscador no ejecute JavaScript
 out=subprocess.run(['google-chrome','--headless=new','--no-sandbox','--disable-gpu','--user-data-dir=/tmp/chprof-build','--virtual-time-budget=4000','--dump-dom','file://'+BASE+'/_previo.html'],capture_output=True,text=True,timeout=90).stdout
-assert 'id="sedes"' in out and 'class="card sede' in out, 'prerender falló'
-out=out.replace(' class="rv in"',' class="rv"').replace(' rv in"',' rv"')
+assert 'id="sedes"' in out and 'class="sede' in out, 'prerender falló'
 open(BASE+'/index.html','w').write('<!DOCTYPE html>\n'+out)
 os.remove(BASE+'/_previo.html')
-shutil.copy(SRC,BASE+'/reservas/index.html')
+# letras: una sola copia en fonts/, compartida por la web y las reservas
+shutil.copytree(RAIZ+'/web-reservas/fonts',BASE+'/fonts',dirs_exist_ok=True)
+assert 'url(fonts/' in s, 'faltan las letras en web-reservas/index.html'
+open(BASE+'/reservas/index.html','w').write(s.replace('url(fonts/','url(../fonts/'))
 open(BASE+'/robots.txt','w').write(f"User-agent: *\nAllow: /\nSitemap: {DOMINIO}/sitemap.xml\n")
 open(BASE+'/sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>{DOMINIO}/</loc><priority>1.0</priority></url>\n  <url><loc>{DOMINIO}/reservas/</loc><priority>0.8</priority></url>\n</urlset>\n')
 print('ok', os.path.getsize(BASE+'/index.html'))

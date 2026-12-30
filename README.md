@@ -4,7 +4,7 @@
 
 Demo de la web de la barbería y de su app de reservas. Los barberos, sedes, precios y horarios son de ejemplo.
 
-- `web-reservas/`: app de reservas. `index.html` es la fuente de los datos (barberos, servicios, sedes, horario). Incluye logo y sonido de aviso.
+- `web-reservas/`: app de reservas. `index.html` es la fuente de los datos (barberos, servicios, sedes, horario). Incluye logo, sonido de aviso y las letras en `fonts/` (licencia OFL).
 - `web-barberia/`: web lista para publicar, con las reservas en `reservas/`.
 - `web-barberia/_fuente/`: plantilla de la web, `build.py` y proyecto Android.
 
@@ -12,7 +12,7 @@ Demo de la web de la barbería y de su app de reservas. Los barberos, sedes, pre
 
 1. Edita `web-reservas/index.html` o `web-barberia/_fuente/plantilla-web.html`.
 2. Ejecuta `python3 web-barberia/_fuente/build.py` (necesita Pillow y google-chrome).
-3. Para la app Android, copia `index.html`, `img/` y `reservas/` de `web-barberia/` a `web-barberia/_fuente/android/app/src/main/assets/`.
+3. Para la app Android, copia `index.html`, `img/`, `fonts/` y `reservas/` de `web-barberia/` a `web-barberia/_fuente/android/app/src/main/assets/`.
 
 El dominio se cambia en la constante `DOMINIO` de `build.py`.
 
